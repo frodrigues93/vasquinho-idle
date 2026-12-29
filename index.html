@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vasquinho Idle</title>
+<meta name="description" content="Vídeos curtos, calculadora da peneira e o elenco do Vasquinho Idle aberto a propostas.">
+<link rel="icon" type="image/png" href="imagens/logo.png">
+<meta name="theme-color" content="#322f68">
+<meta property="og:type" content="website"><meta property="og:url" content="https://frodrigues93.github.io/vasquinho-idle/"><meta property="og:title" content="Vasquinho Idle: dicas do Crown League"><meta property="og:description" content="Vídeos curtos, calculadora da peneira e o elenco do Vasquinho Idle aberto a propostas."><meta property="og:image" content="https://frodrigues93.github.io/vasquinho-idle/imagens/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@400;500;700&family=Oleo+Script:wght@700&family=Oxanium:wght@600;700&family=Libre+Franklin:wght@400;600&display=swap">
+<style>
+:root{--noite:#0e0b10;--branco:#fff;--cruz:#d8352a;--poente:#f08a62;--claro:#cfc4cc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:48px;background:var(--noite)}
+body{margin:0;color-scheme:dark;background:var(--noite);color:var(--branco);font:17px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,figure{margin:0;padding:0}
+ol,ul{list-style:none}
+h2{font:500 clamp(32px,4.6vw,52px)/1.06 Besley,Georgia,serif;text-wrap:balance}
+h3{font:500 22px/1.2 Besley,Georgia,serif}
+a{color:inherit}
+:focus-visible{outline:3px solid #ffd58a;outline-offset:4px;border-radius:2px}
+
+/* abertura */
+#inicio{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:linear-gradient(#322f68,#7a4b80 38%,#cf7270 66%,#f0946a 84%)}
+#ceu{position:absolute;inset:0;width:100%;height:100%;display:block}
+.capa{position:absolute;inset:0 0 auto;top:7%;display:grid;justify-items:center;gap:clamp(8px,2.4vh,30px);padding:0 16px}
+.capa svg{width:min(500px,84vw,60vh);height:auto;overflow:visible;display:block}
+.capa nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;font:500 clamp(17px,1.7vw,22px)/1 Besley,Georgia,serif}
+.capa nav a{padding:14px clamp(10px,1.6vw,20px);text-decoration:none;text-shadow:0 1px 10px #4a234e88}
+.capa nav a+a{position:relative}
+.capa nav a+a::before{content:"";position:absolute;left:-3px;top:50%;width:6px;height:6px;margin-top:-2px;border-radius:50%;background:#ffd58a}
+.capa nav a:hover{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
+
+/* barra */
+.barra{position:sticky;top:0;z-index:5;background:var(--noite);border-bottom:1px solid #ffffff24}
+.barra div{max-width:1240px;margin:auto;padding:0 16px;display:flex;align-items:center}
+.barra a{padding:14px 10px;font:500 16px/20px Besley,Georgia,serif;text-decoration:none}
+.barra a:hover{text-decoration:underline;text-underline-offset:5px}
+.barra a:first-child{font:700 23px/20px "Oleo Script",cursive;margin-right:auto;padding-left:0}
+.barra a:first-child{display:flex;align-items:center;gap:10px;padding-block:5px}.barra img{display:block;flex:none}
+.faixa{padding:clamp(48px,7vw,96px) max(16px,5vw)}
+.faixa>div{max-width:1240px;margin:auto}
+.nota{font-size:14px;opacity:.8}
+button,input{font:inherit;color:inherit}
+
+/* card do jogo: todas as medidas acompanham a largura dele */
+.card{--r:#c97bff;--m:url(molduras/genio.png);container-type:inline-size;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;text-align:center;transition:transform .16s}
+.card[data-rar=fenomeno]{--r:#ff2e5f;--m:url(molduras/fenomeno.png)}
+.card>span{position:relative;display:block;overflow:hidden;border-radius:4px;color:#f2f7ee;background:linear-gradient(color-mix(in srgb,var(--r) 30%,#111b22),#111b22 46%);box-shadow:0 0 0 2px #050b16,0 5px 0 #050b16,0 14px 26px #0007}
+.card[data-ouro]>span{background:linear-gradient(#8a7020,#111b22 46%)}
+.card>span::after{content:"";position:absolute;inset:0;z-index:3;border:11.6cqw solid transparent;border-image:var(--m) 60/11.6cqw stretch;image-rendering:pixelated;pointer-events:none}
+.card>span::before{content:"";position:absolute;z-index:2;inset:-20% auto -20% 0;width:60%;transform:translateX(-190%) skewX(-22deg);background:linear-gradient(90deg,#fff0,#ffffff8c,#fff0);pointer-events:none}
+.topo{display:flex;justify-content:space-between;align-items:center;padding:7cqw 8cqw 4cqw;font:600 max(12px,8.6cqw)/1 Oxanium,sans-serif;color:var(--r)}
+.topo b{min-width:23cqw;padding:1.8cqw 4cqw;border:max(1px,1.1cqw) solid #050b16;border-radius:99px;font:700 max(13px,10.6cqw)/1 Oxanium,sans-serif;color:#2a1500;background:radial-gradient(circle at 38% 32%,#ffe9a0,#ffcf3f 70%,#e0a92a)}
+.topo b[data-f=laranja]{color:#fff;background:radial-gradient(circle at 38% 32%,#ffc2a8,#ff7a4d 62%,#c4471d);text-shadow:0 1px #050b16bf}
+.topo b[data-f=vermelho]{color:#fff;background:radial-gradient(circle at 38% 32%,#ff9db3,#ff2e5f 62%,#a3102f);text-shadow:0 1px #050b16bf}
+.topo b[data-f=roxo]{color:#fff;background:radial-gradient(circle at 38% 32%,#ead0ff,#c97bff 62%,#7a35b8);text-shadow:0 1px #050b16bf}
+.topo b[data-f=topo]{background:linear-gradient(115deg,#6ce8ff,#b9a9ff 30%,#ff2ec4 55%,#fff 85%)}
+.rosto{display:flex;align-items:flex-end;justify-content:center;height:80cqw;margin:0 4cqw;overflow:hidden;background:var(--p)}
+.rosto img{width:76cqw;height:auto;image-rendering:pixelated;display:block}
+[data-pos=GOL]{--p:#e0a92a}[data-pos=ZAG]{--p:#16a3b8}[data-pos=MEI]{--p:#e08a1e}[data-pos=ATA]{--p:#c8403a}
+.nome{display:block;margin:0 4cqw;padding:4.5cqw 1cqw;font:600 max(12px,9.4cqw)/1 "Libre Franklin",sans-serif;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;background:#0a131b}
+.preco{display:flex;align-items:center;justify-content:center;gap:3cqw;margin:0 4cqw 4cqw;padding:4cqw 2cqw;font:700 max(15px,12cqw)/1 Oxanium,sans-serif;color:#fff;background:#0a131b}
+.preco img{width:12cqw;height:auto;image-rendering:pixelated}
+.fita{display:block;margin:0 4cqw;padding:3.4cqw;font:600 max(12px,8.4cqw)/1 Oxanium,sans-serif;color:#050b16;background:var(--r)}
+@media(hover:hover){.card:hover{transform:translateY(-8px) rotate(-1deg)}.card:hover>span::before{transform:translateX(280%) skewX(-22deg);transition:transform .7s}}
+.card[data-ouro]>span::before{animation:lustre 3.6s linear infinite}
+@keyframes lustre{45%,100%{transform:translateX(280%) skewX(-22deg)}}
+
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 26px;border:0;border-radius:4px;background:#fff;color:#1c0f38;font:500 19px/1.2 Besley,Georgia,serif;text-decoration:none;cursor:pointer}
+.bt:hover{background:#ffe9a8}
+
+.ic{flex:none;width:22px;height:22px;display:inline-block;vertical-align:-5px;margin-right:8px}
+
+/* vídeos */
+#videos{position:relative;overflow:hidden;padding-bottom:clamp(250px,28vw,450px);background:linear-gradient(#0c0f31,#1d1a4d 38%,#4a2f6b 72%,#8a4c78 92%)}
+#videos>div{position:relative;z-index:1}
+#videos::before{content:"";position:absolute;inset:0 0 30%;background:radial-gradient(1.6px 1.6px at 30px 40px,#fff,#fff0),radial-gradient(1.2px 1.2px at 120px 150px,#ffe9c4,#fff0),radial-gradient(1.8px 1.8px at 210px 70px,#fffc,#fff0),radial-gradient(1.1px 1.1px at 270px 220px,#fffb,#fff0),radial-gradient(1.3px 1.3px at 70px 260px,#fff9,#fff0),radial-gradient(1.1px 1.1px at 330px 130px,#fffa,#fff0);background-size:370px 300px;-webkit-mask-image:linear-gradient(#000 40%,#0000);mask-image:linear-gradient(#000 40%,#0000)}
+#mar{overflow:visible;position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(230px,25vw,400px);display:block}
+.boia,.balanco,.vela,.onda{animation:0s ease-in-out infinite alternate}
+.boia{animation-name:boia;animation-duration:2.6s}.balanco{animation-name:balanco;animation-duration:3.4s;transform-box:fill-box;transform-origin:50% 88%}
+.b2{animation-duration:2.1s;animation-delay:-1s}.b2 .balanco{animation-duration:2.7s;animation-delay:-1.6s}
+.vela{animation-name:vela;animation-duration:1.7s;transform-box:fill-box;transform-origin:50% 0}.v2{animation-delay:-.6s}.v3{animation-delay:-1.1s}.v0{animation-name:flamula;animation-duration:.7s;transform-origin:0 50%}
+.onda{animation-timing-function:linear;animation-direction:normal}.o1{animation-name:o1;animation-duration:15s}.o2{animation-name:o2;animation-duration:9s}.o3{animation-name:o1;animation-duration:12s;animation-direction:reverse}
+@keyframes boia{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
+@keyframes balanco{from{transform:rotate(-2.4deg)}to{transform:rotate(2.2deg)}}
+@keyframes vela{from{transform:skewX(-1.6deg) scaleX(.975)}to{transform:skewX(1.8deg) scaleX(1.02)}}
+@keyframes flamula{from{transform:skewY(-7deg)}to{transform:skewY(8deg) scaleX(.92)}}
+@keyframes o1{to{transform:translateX(-240px)}}@keyframes o2{to{transform:translateX(-180px)}}
+#videos .bt{margin-top:22px}
+.canal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,56px);align-items:center}.canal img{width:clamp(150px,18vw,230px);height:auto}
+#videos .intro{max-width:56ch;margin-top:16px;font-size:18px}
+.sala{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3.4vw,48px);margin-top:clamp(28px,4vw,44px)}
+.video>a{display:block;border-radius:6px;overflow:hidden;line-height:0;box-shadow:0 0 0 3px #fff,0 18px 34px #0007;transition:transform .16s}.video>a:hover{transform:translateY(-6px)}
+.video>a img{width:100%;height:auto}
+.video h3{margin:20px 0 6px}.video p{color:var(--claro)}
+.links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:4px}.links a{padding:11px 0;font-weight:600;color:#ffd58a;text-underline-offset:5px}
+.proximos ul{margin-top:16px;border-bottom:1px solid #ffffff38}
+.proximos li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;padding:16px 0;border-top:1px solid #ffffff38}
+.proximos img{width:48px;height:48px;object-fit:contain;image-rendering:pixelated}
+.proximos b{font:500 20px/1.25 Besley,Georgia,serif}.proximos span{display:block;color:var(--claro);font-size:15px;line-height:1.4}
+
+/* peneira: a camisa do Vasco */
+.camisa{position:relative;overflow:hidden;background:#131015}
+.camisa>div{position:relative;z-index:1}
+.manto{position:absolute;top:0;right:0;width:clamp(520px,56vw,900px);height:auto;display:block;overflow:visible}
+#peneira{padding-block:clamp(56px,6vw,88px)}#peneira .manto{width:clamp(520px,44vw,680px)}
+.camisa .intro{max-width:38ch;margin:16px 0 26px;font-size:18px}
+.tit{font:500 clamp(32px,4.6vw,52px)/1.06 Besley,Georgia,serif;text-wrap:balance}
+/* a calculadora é uma página própria: abre pelo endereço com #calculadora no fim */
+#calculadora,.so-calc #inicio,.so-calc main>section{display:none}.so-calc #calculadora{display:block;min-height:80vh}
+.depois{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin-top:44px}.volta{padding:11px 0;font-weight:600;color:#ffd58a;text-underline-offset:5px}
+.calc{margin-top:clamp(30px,4vw,52px)}
+.passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,44px);margin:44px 0 0}
+.passos p{margin-top:8px;color:#d8d2da}.camisa h2,.tit{max-width:11ch}
+.calc{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border-radius:6px;overflow:hidden;background:#fff;color:#1c0f38;box-shadow:0 18px 40px #0006}
+.calc>div{padding:clamp(18px,2.8vw,36px)}.calc>div+div{background:#1c0f38;color:#fff}
+.calc>div:first-child :focus-visible{outline-color:#7a4a80}
+.linha{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.linha button,.linha select{min-height:44px;padding:0 14px;border:2px solid #1c0f38;border-radius:4px;background:#fff;color:#1c0f38;font-size:16px;cursor:pointer}.linha button:hover{background:#ffe9a8}
+.calc h3+.linha{margin-top:16px}
+.nove{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.nove label{display:block;padding:10px;border-radius:4px;background:#efe9f3;font-size:14px;text-align:center}
+.nove label.top{background:#ffd58a}
+.nove input{display:block;width:100%;height:46px;margin:4px 0 8px;border:1px solid #1c0f3866;border-radius:4px;background:#fff;color:#1c0f38;text-align:center;font:700 22px/1 Oxanium,sans-serif;appearance:textfield;-moz-appearance:textfield}
+.nove input::-webkit-inner-spin-button{display:none}
+.nove output{display:block;font:700 18px/1.2 Oxanium,sans-serif}
+.grande{font:500 clamp(48px,6vw,76px)/1.05 Besley,Georgia,serif;margin:6px 0 10px}
+.trilho{height:18px;border-radius:3px;background:#ffffff29;overflow:hidden}.trilho i{display:block;height:100%;width:0;background:#5fcf80;transition:width .25s}
+#dica{margin:16px 0 24px;min-height:3.1em}
+.res>div{margin-top:14px}.res dd{margin:0}.res dt{display:flex;justify-content:space-between;gap:12px;margin-bottom:5px}.res dt b{font:700 18px/1.4 Oxanium,sans-serif}.res .trilho{height:10px}
+.calc .nota{margin-top:20px}
+
+/* leilão */
+#leilao{background:#1c0f38 radial-gradient(90% 520px at 50% 0,#7b2d6b,#1c0f3800) no-repeat}
+.abre{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.abre h2{font-size:clamp(29px,4.2vw,56px)}
+.abre p{max-width:52ch;margin-top:16px;font-size:18px}.abre .nota{font-size:15px;margin-top:10px;max-width:none}
+.abre img{width:clamp(110px,20vw,250px);image-rendering:pixelated;animation:bate 2.6s ease-in infinite;transform-origin:70% 90%}
+@keyframes bate{0%,72%,100%{transform:rotate(0)}58%{transform:rotate(9deg)}66%{transform:rotate(-3deg)}}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin:clamp(24px,4vw,44px) 0 26px}
+.filtros button,.filtros input,.filtros select{min-height:46px;padding:0 18px;border:2px solid #ffffff5c;border-radius:4px;background:#1c0f38;font-size:16px}
+.filtros button{cursor:pointer}.filtros button:hover{border-color:#fff}
+.filtros [aria-pressed=true]{background:#fff;border-color:#fff;color:#1c0f38;font-weight:600}
+.filtros input{flex:1 1 200px;max-width:320px;margin-left:auto}#conta{margin:-10px 0 20px}#mais{display:flex;margin:36px auto 0}#mais[hidden]{display:none}.filtros input::placeholder{color:#d9cbe6}
+.vitrine{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 18px}
+#vazio{padding:40px 0;font-size:18px}
+
+/* janela do jogador */
+dialog{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:6px;color:#fff;background:#1c0f38;overflow:auto}
+dialog::backdrop{background:#0b0616d9}
+.ficha{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:center;padding:clamp(20px,4vw,40px)}
+.ficha .card{pointer-events:none}
+.ficha h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
+.ficha blockquote{margin:16px 0;padding:14px 16px;background:#ffffff1a;border-radius:4px;user-select:all}
+.canais{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.canais a{display:block;padding:14px;border-radius:4px;background:#fff;color:#1c0f38;text-decoration:none;line-height:1.35}
+.canais a:hover{background:#ffe9a8}
+.canais b{display:block;white-space:nowrap;font:500 20px/1.25 Besley,serif}.canais span{font-size:14px;overflow-wrap:anywhere}
+.contato{margin-top:clamp(40px,5vw,64px)}.contato h3{font-size:clamp(26px,3vw,36px);margin-bottom:18px}
+#falar{grid-template-columns:minmax(0,1fr);gap:8px}#falar a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 16px}
+#copiar{min-height:48px;margin-top:10px;width:100%;border:2px solid #ffffff8c;border-radius:4px;background:none;cursor:pointer;font-weight:600}
+#fechar{position:sticky;float:right;top:8px;margin:8px 8px -56px 0;z-index:4;width:48px;height:48px;border:0;background:#1c0f38;border-radius:4px;font-size:28px;line-height:1;cursor:pointer}
+
+/* clube */
+.foto .atras{width:max-content;margin-inline:auto}.foto .atras::after{left:1.4vw!important;right:1.4vw!important}
+#clube{background:linear-gradient(#2f2c63,#7a4a80 48%,#cf7270 78%,#f0946a);padding-bottom:0;overflow:hidden}
+.clube{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.clube p{max-width:54ch;margin-top:18px;font-size:18px}
+.clube .bt{margin-top:28px}
+.escudo{width:min(300px,70%);margin:auto;display:block}
+.foto{margin:clamp(40px,6vw,80px) calc(50% - 52vw) 0;max-width:none!important}
+.foto div{position:relative;display:flex;justify-content:center;margin-top:-4.6vw}
+.foto div:first-child{margin-top:0}
+.foto div:nth-child(odd){left:-1.25vw}.foto div:nth-child(even){left:1.25vw}
+.foto div:not(:last-child)::after{content:"";position:absolute;top:calc(100% - 1px);left:-10vw;right:-10vw;height:2.2vw;background:#131c2e}
+.foto img{flex:none;width:7.8vw;margin:0 -1.35vw;align-self:flex-end;image-rendering:pixelated}
+footer{position:relative;padding:32px max(16px,5vw) 40px;background:var(--noite)}
+footer div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:center}
+
+@media(max-width:900px){.sala{grid-template-columns:repeat(2,minmax(0,1fr))}.proximos{grid-column:1/-1}.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+ .manto,#peneira .manto{width:430px;right:-70px}#peneira,#calculadora{padding-top:190px}.calc{margin-top:26px}.camisa h2,.tit{max-width:none}
+ .canal{grid-template-columns:minmax(0,1fr)}.canal img{width:130px;order:-1}.abre{grid-template-columns:minmax(0,1fr)}.abre img{width:96px;order:-1}#ordem{flex:1 1 100%}.video h3{font-size:19px}
+ .passos{grid-template-columns:minmax(0,1fr)}.sala{gap:26px 16px}.video p{font-size:15px}.links{gap:0 14px;font-size:15px}.links .ic{width:19px;height:19px;margin-right:6px}.nove label{padding:8px 6px}
+ .clube{grid-template-columns:minmax(0,1fr)}
+ .filtros input{max-width:none;flex-basis:100%}
+ .vitrine{grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:20px 12px}
+ .foto img{width:16.4vw;margin:0 -2.95vw}.foto div{margin-top:-9.5vw}.foto div:nth-child(odd){left:-2.4vw}.foto div:nth-child(even){left:2.4vw}.foto div:not(:last-child)::after{height:4.5vw}
+}
+@media(max-width:600px){#falar a{gap:8px;padding-inline:12px}#falar b{font-size:18px}#falar span{font-size:13px}#falar .ic{width:19px;height:19px;margin-right:6px}.ficha{grid-template-columns:minmax(0,1fr)}.ficha .card{max-width:190px;margin:auto}}
+@media(max-width:460px){.barra a{padding-inline:6px;font-size:14px}.barra a:first-child span{display:none}.capa nav a{padding-inline:8px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}#mar .boia{animation:boia 6s ease-in-out infinite alternate!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="gig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffc83d"/><stop offset=".35" stop-color="#f4482f"/><stop offset=".65" stop-color="#d42d87"/><stop offset="1" stop-color="#7a3bd0"/></linearGradient>
+ <symbol id="i-WhatsApp" viewBox="0 0 24 24"><path d="M12 .8A11.1 11.1 0 0 0 2.5 17.6L.9 23.2l5.8-1.5A11.1 11.1 0 1 0 12 .8Z" fill="#25d366"/><path transform="translate(4.6 4.5) scale(.62)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="#fff"/></symbol>
+ <symbol id="i-Instagram" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6.2" fill="url(#gig)"/><rect x="4.8" y="4.8" width="14.4" height="14.4" rx="4.3" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="16.2" cy="7.8" r="1.15" fill="#fff"/></symbol>
+ <symbol id="i-YouTube" viewBox="0 0 24 24"><rect x=".5" y="3.8" width="23" height="16.4" rx="4.6" fill="#f00"/><path d="M9.7 8.4v7.2l6.2-3.6z" fill="#fff"/></symbol>
+ <symbol id="i-E-mail" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2.6" fill="#7a4a80"/><path d="M3.6 7.2 12 13.4l8.4-6.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-Discord" viewBox="0 0 16 16"><path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612" fill="#5865f2"/></symbol>
+ <path id="cruz" d="M-4-4C-5-13-9-18-13-22Q0-17 13-22C9-18 5-13 4-4C13-5 18-9 22-13Q17 0 22 13C18 9 13 5 4 4C5 13 9 18 13 22Q0 17-13 22C-9 18-5 13-4 4C-13 5-18 9-22 13Q-17 0-22-13C-18-9-13-5-4-4Z"/>
+</defs></svg>
+
+<header id="inicio">
+ <canvas id="ceu" aria-hidden="true"></canvas>
+ <div class="capa">
+  <h1 style="width:100%;display:grid;justify-items:center">
+   <svg viewBox="0 0 500 300" role="img" aria-label="Vasquinho Idle">
+    <g fill="#fff">
+     <!-- velas da caravela -->
+     <path d="M247 8h5v122h-5zM152 44h4v96h-4zM344 34h4v84h-4z"/>
+     <path d="M249 6q18-9 36 0q-15 3-36 9z"/>
+     <path d="M204 26Q250 38 296 22Q316 66 300 112Q250 100 200 122Q218 74 204 26Z"/>
+     <path d="M120 58Q154 66 186 54Q200 92 188 126Q152 120 114 140Q128 98 120 58Z"/>
+     <path d="M318 46Q346 54 376 40Q394 72 384 100Q350 94 316 108Q326 76 318 46Z"/>
+     <!-- casco e mar -->
+     <path d="M34 236Q230 222 470 190Q452 226 424 246Q250 232 66 262Q46 252 34 236Z"/>
+     <path d="M20 278Q66 258 112 270T204 268T296 262T388 260T484 250Q440 268 392 270T300 273T208 279T116 281T20 278Z"/>
+    </g>
+    <use href="#cruz" transform="translate(253 70) scale(1.15)" fill="#d8352a"/>
+    <text x="250" y="208" transform="rotate(-5 250 200)" text-anchor="middle" textLength="440" lengthAdjust="spacingAndGlyphs" font-family="'Oleo Script',cursive" font-weight="700" font-size="112" fill="#fff" stroke="#7d4c7e" stroke-width="12" stroke-linejoin="round" paint-order="stroke">Vasquinho</text>
+    <text x="352" y="238" transform="rotate(-6 352 230)" text-anchor="middle" font-family="Besley,serif" font-weight="700" font-size="25" letter-spacing="9" fill="#8a4d78">IDLE</text>
+   </svg>
+  </h1>
+  <nav aria-label="Seções"><a href="#videos">Vídeos</a><a href="#peneira">Peneira</a><a href="#leilao">Leilão</a><a href="#clube">O clube</a></nav>
+ </div>
+</header>
+
+<div class="barra"><div><a href="#inicio" aria-label="Vasquinho Idle, voltar ao topo"><img src="imagens/logo.png" alt="" width="40" height="40"><span>Vasquinho</span></a><a href="#videos">Vídeos</a><a href="#peneira">Peneira</a><a href="#leilao">Leilão</a><a href="#clube">O clube</a></div></div>
+
+<main>
+<section class="faixa" id="videos"><div>
+ <div class="canal"><div>
+ <h2>Aprenda a evoluir seu time no Crown League</h2>
+ <p class="intro">Aqui no canal eu explico o jogo em vídeos curtos, com o que funciona no Vasquinho, 6º lugar no ranking de clubes.</p>
+ <a class="bt" data-convite target="_blank" rel="noopener">Jogar pelo meu convite</a>
+ </div><img src="imagens/logo.png" alt="Logo do canal Vasquinho Idle" width="360" height="360"></div>
+ <div class="sala" id="sala"></div>
+</div><svg id="mar" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <defs><g id="caravela"><g fill="#fff"><path d="M247 8h5v222h-5zM152 44h4v206h-4zM344 34h4v180h-4z"/><path d="M34 236Q230 222 470 190Q452 236 420 274Q250 292 84 286Q52 262 34 236Z"/></g>
+  <path d="M46 252Q240 240 458 212L450 226Q240 254 56 264Z" fill="#131015"/><g fill="#fff"><g class="vela v0"><path d="M249 6q18-9 36 0q-15 3-36 9z"/></g><g class="vela v2"><path d="M112 70Q154 80 190 66Q204 124 192 182Q152 172 106 196Q124 130 112 70Z"/><use href="#cruz" transform="translate(152 130) scale(1.05)" fill="#d8352a"/></g><g class="vela v3"><path d="M312 58Q346 68 384 50Q404 104 392 158Q350 148 308 170Q324 112 312 58Z"/><use href="#cruz" transform="translate(352 112) scale(1.05)" fill="#d8352a"/></g><g class="vela v1"><path d="M196 26Q250 40 304 22Q328 96 308 168Q250 150 192 176Q214 98 196 26Z"/><use href="#cruz" transform="translate(252 98) scale(1.75)" fill="#d8352a"/></g></g></g></defs>
+ <defs><radialGradient id="luzc"><stop stop-color="#ffe9c4" stop-opacity=".17"/><stop offset="1" stop-color="#ffe9c4" stop-opacity="0"/></radialGradient></defs>
+ <path fill="#54305f" d="M0 340V205C70 190 130 158 200 160S300 192 360 180C420 168 452 128 474 100Q482 90 490 90H514Q522 90 530 101C552 134 580 166 640 176S750 188 800 176S850 160 900 172S970 200 1000 190C1035 180 1040 95 1085 82S1140 140 1150 182C1190 176 1210 158 1250 158S1370 190 1440 176V340Z"/>
+ <circle cx="502" cy="36" r="66" fill="url(#luzc)"/>
+ <image href="imagens/cristo.png" x="455" y="-4" width="94" height="98"/>
+ <path fill="#3a2150" d="M0 340V212C90 190 150 204 240 208S400 196 500 208S700 216 800 206S980 212 1080 208S1300 192 1440 208V340Z"/>
+ <path fill="#1f1a45" d="M0 222H1440V340H0Z"/>
+ <path stroke="#c98aa4" stroke-opacity=".4" stroke-width="2" stroke-linecap="round" d="M60 236h70M210 244h40M420 234h90M600 246h50M770 236h60M900 250h40M1290 238h80M1190 252h40"/>
+ <g class="boia b2"><g class="balanco"><use href="#caravela" transform="translate(196 176) scale(.27)"/></g></g>
+ <path class="onda o1" fill="#1a1539" d="M-240 262Q-180 250 -120 262T0 262T120 262T240 262T360 262T480 262T600 262T720 262T840 262T960 262T1080 262T1200 262T1320 262T1440 262T1560 262T1680 262V345H-240Z"/>
+ <g class="boia"><g class="balanco"><use href="#caravela" transform="translate(570 92) scale(.68)"/></g></g>
+ <path class="onda o2" fill="#16112b" d="M-180 292Q-135 278 -90 292T0 292T90 292T180 292T270 292T360 292T450 292T540 292T630 292T720 292T810 292T900 292T990 292T1080 292T1170 292T1260 292T1350 292T1440 292T1530 292T1620 292V345H-180Z"/>
+ <path class="onda o3" fill="#131015" d="M-240 320Q-180 306 -120 320T0 320T120 320T240 320T360 320T480 320T600 320T720 320T840 320T960 320T1080 320T1200 320T1320 320T1440 320T1560 320T1680 320V345H-240Z"/></svg></section>
+
+<section class="faixa camisa" id="peneira"><svg class="manto" viewBox="0 0 900 640" aria-hidden="true"><path d="M150 0H420L1620 1200H1350Z" fill="#fff"/><use href="#cruz" transform="translate(425 142) scale(3.3)" fill="#d8352a"/></svg><div>
+ <h2>Quem vai ficar na sua peneira?</h2>
+ <p class="intro">Coloque o OVR dos 9 jogadores e veja a chance do seu melhor antes de peneirar.</p>
+ <a class="bt" id="ircalc" href="#calculadora" target="_blank" rel="noopener">Calcular minha peneira</a>
+</div></section>
+
+<section class="faixa" id="leilao"><div>
+ <div class="abre"><div><h2>Leilão: Esse é o elenco completo do Vasquinho, estamos abertos para transferências</h2>
+  <p>Todos os jogadores estão disponíveis para venda, mediante contato. Escolha um atleta e faça sua proposta!</p>
+  <p class="nota">Os preços nos cards são estimativas em diamantes, a partir do mínimo que o jogo aceita para anunciar. O valor final é combinado com o clube.<br>O OVR conta a árvore de habilidades completa, e o jogo zera a árvore quando o jogador é anunciado.</p></div>
+  <img src="molduras/martelo.png" alt=""></div>
+ <div class="filtros" id="filtros"><button data-p="" aria-pressed="true">Todos</button><button data-p="GOL" aria-pressed="false">Goleiros</button><button data-p="ZAG" aria-pressed="false">Zagueiros</button><button data-p="MEI" aria-pressed="false">Meias</button><button data-p="ATA" aria-pressed="false">Atacantes</button><input id="busca" type="search" placeholder="Buscar pelo nome" aria-label="Buscar jogador pelo nome"><select id="ordem" aria-label="Ordenar"><option value="ovr">Maior OVR</option><option value="barato">Menor preço</option><option value="caro">Maior preço</option></select></div>
+ <p class="nota" id="conta"></p>
+ <div class="vitrine" id="vitrine"></div>
+ <button class="bt" id="mais"></button>
+ <p id="vazio" hidden>Nenhum jogador com esse nome. Limpe a busca para ver todos.</p>
+ <div class="contato"><h3>Fale com o clube</h3><div class="canais" id="canais"></div></div>
+</div></section>
+
+<section class="faixa" id="clube">
+ <div class="clube">
+  <div><h2>Um Vasquinho que nunca para de jogar</h2>
+   <p>O Vasquinho Idle nasceu em 23 de novembro de 2026, no Crown League, com o preto, o branco e a cruz no peito.</p>
+   <p>O olheiro descobre, a peneira escolhe e quem fica cresce até virar titular. Em dezembro o time saiu da Liga Continental e chegou à Liga dos Titãs. Em 29 de dezembro, já era o 6º do ranking geral, com 153 de força.</p>
+   <a class="bt" data-convite target="_blank" rel="noopener">Jogar pelo meu convite</a></div>
+  <svg class="escudo" viewBox="0 0 200 230" role="img" aria-label="Escudo do Vasquinho Idle"><defs><clipPath id="ce"><path d="M12 14Q56 26 100 8Q144 26 188 14V120Q184 186 100 222Q16 186 12 120Z"/></clipPath></defs>
+   <path d="M4 5Q54 18 100-2Q146 18 196 5V121Q192 194 100 232Q8 194 4 121Z" fill="#fff"/><g clip-path="url(#ce)"><path d="M0 0H200V230H0Z" fill="#131015"/><path d="M-160-33H160V33H-160Z" transform="translate(100 106) rotate(48)" fill="#fff"/></g><use href="#cruz" transform="translate(100 106) scale(1.22)" fill="#d8352a"/></svg>
+ </div>
+ <div class="foto" id="foto" role="img" aria-label="O elenco do Vasquinho reunido, com a camisa do clube"></div>
+</section>
+
+<section class="faixa camisa" id="calculadora"><svg class="manto" viewBox="0 0 900 640" aria-hidden="true"><path d="M150 0H420L1620 1200H1350Z" fill="#fff"/><use href="#cruz" transform="translate(425 142) scale(3.3)" fill="#d8352a"/></svg><div>
+ <h1 class="tit">Quem vai ficar na sua peneira?</h1>
+ <p class="intro">Coloque o OVR dos seus 9 jogadores e veja a chance de cada um ficar, antes de peneirar no jogo.</p>
+ <div class="calc">
+  <div><h3>Coloque o OVR dos 9 jogadores</h3>
+   <div class="linha"><label for="rar">Raridade</label><select id="rar"></select></div>
+   <div class="nove" id="nove"></div>
+   <div class="linha" id="exemplos"><button data-v="107,102,101,99,96,94,92,88,84">9 fortes</button><button data-v="107,72,70,68,66,65,64,62,61">1 forte e 8 fracos</button><button data-v="">Limpar</button></div>
+  </div>
+  <div aria-live="polite"><h3>Chance de o melhor ficar</h3>
+   <p class="grande" id="melhor"></p><div class="trilho"><i id="barra"></i></div>
+   <p id="dica"></p>
+   <h3>E quem ficar pode evoluir</h3><dl class="res" id="res"></dl>
+   <p class="nota">Use o OVR que aparece no card, no jogo. A conta é a mesma da tela da peneira, conferida em 29/12/2026.</p>
+  </div>
+ </div>
+ <div class="passos">
+  <div><h3>Entram 9, fica 1</h3><p>Os nove são da mesma raridade. Oito vão embora de vez, então escolha bem quem entra.</p></div>
+  <div><h3>O OVR decide a chance</h3><p>Cada 5 de OVR a menos que o melhor vale metade da chance. Oito fracos protegem o seu forte.</p></div>
+  <div><h3>Quem fica sai melhor</h3><p>Pode subir de raridade, ganha 30% dos níveis somados dos nove e herda até 3 atributos de nascença.</p></div>
+ </div>
+ <div class="depois"><a class="bt" href="https://youtube.com/shorts/bj7T30a1sAQ" target="_blank" rel="noopener">Ver o vídeo da peneira</a><a class="volta" href="#videos">Conhecer o canal</a><a class="volta" href="#leilao">Ver o leilão</a></div>
+</div></section>
+</main>
+<footer><div><a href="#inicio">Voltar ao começo</a><p class="nota">Vasquinho Idle, clube e canal sobre o Crown League. Cards e retratos são do jogo Crown League.</p></div></footer>
+
+<dialog id="janela" aria-labelledby="quem"><button id="fechar" aria-label="Fechar">×</button><div class="ficha"><div id="fcard"></div><div>
+ <h2 id="quem"></h2><p id="oque"></p><blockquote id="msg"></blockquote>
+ <div class="canais" id="falar"></div><button id="copiar">Copiar mensagem</button></div></div></dialog>
+
+<script src="elenco.js"></script>
+<script src="retratos.js"></script>
+<script>
+{
+/* ---------- PARA MUDAR ---------- */
+const CONVITE='https://crownleague.online/?convite=9FW4XEUW',INSTAGRAM='https://www.instagram.com/vasquinhoidle/',YOUTUBE='https://www.youtube.com/@vasquinhoidle';
+// Vídeo novo: acrescente uma linha aqui e tire o tema de PROXIMOS
+const VIDEOS=[
+ {titulo:'Como funciona a peneira',texto:'Por que oito fracos ajudam o seu forte a ficar.',capa:'imagens/capa_peneira.jpg',yt:'https://youtube.com/shorts/bj7T30a1sAQ',ig:'https://www.instagram.com/vasquinhoidle/reel/Dhin9bkSdtF/'},
+ {titulo:'Conheça o canal',texto:'O clube, o jogo e o que você vai aprender aqui.',capa:'imagens/capa_introducao.jpg',yt:'https://youtube.com/shorts/gL1VRTwAeiI',ig:'https://www.instagram.com/vasquinhoidle/reel/DhinqLjhN3a/'}];
+const PROXIMOS=[['olheiro','Olheiro','Achar talentos sem deixar a fila parar'],['treino','Treino','Quais atributos treinar em cada posição'],['tatica','Tática','Qual estilo de jogo vence qual'],['ranqueada','Ranqueada','Como os pontos sobem e descem']];
+// Contatos do clube (whatsapp: só números, com o 55; discord: número da conta e nome de usuário)
+const CONTATO={whatsapp:'5521967819586',whatsappTexto:'+55 21 96781-9586',email:'contato.vasquinho@gmail.com',discord:'314057935586197517',discordTexto:'frodrigues93'};
+// Os jogadores vêm do elenco.js (atualizar_elenco.py grava ele de novo)
+
+const $=i=>document.getElementById(i);
+const ic=n=>`<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const RAR={genio:'Gênio',fenomeno:'Fenômeno',lenda:'Imperador',eterno:'Bruxo',rei:'Rei'},POS={GOL:'Goleiro',ZAG:'Zagueiro',MEI:'Meia',ATA:'Atacante'};
+const foto=a=>esc(RETRATOS[a.id]);
+const canais=(msg,assunto)=>[['WhatsApp',CONTATO.whatsappTexto,`https://wa.me/${CONTATO.whatsapp}?text=${encodeURIComponent(msg)}`],
+ ['E-mail',CONTATO.email,`mailto:${CONTATO.email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(msg)}`],
+ ['Discord',CONTATO.discordTexto,`https://discord.com/users/${CONTATO.discord}`]].map(([n,t,l])=>`<a href="${esc(l)}" target="_blank" rel="noopener"><b>${ic(n)}${n}</b><span>${esc(t)}</span></a>`).join('');
+const valor=a=>(+a.preco).toLocaleString('pt-BR');
+const card=a=>`<button class="card" data-id="${esc(a.id)}" data-rar="${esc(a.rar)}" data-pos="${esc(a.pos)}"${a.dourado?' data-ouro':''} aria-label="${esc(a.nome)}, ${POS[a.pos]}, ${RAR[a.rar]}, OVR ${+a.ovr}, preço estimado ${valor(a)} diamantes"><span><span class="topo">${esc(a.pos)}<b data-f="${esc(a.faixa)}">${+a.ovr}</b></span><span class="rosto"><img src="${foto(a)}" alt="" width="128" height="128" loading="lazy"></span><span class="nome">${esc(a.nome)}</span><span class="fita">${RAR[a.rar]}</span><span class="preco"><img src="molduras/diamante.png" alt="">${valor(a)}</span></span></button>`;
+
+// página da calculadora (#calculadora) ou página principal
+function pagina(){const n=location.hash.slice(1),k=n==='calculadora',era=document.body.classList.contains('so-calc');document.body.classList.toggle('so-calc',k);
+ document.title=k?'Calculadora da peneira · Vasquinho Idle':'Vasquinho Idle';
+ if(k)scrollTo({top:0,behavior:'instant'});else if(era)($(n)||$('inicio')).scrollIntoView({behavior:'instant'})}
+addEventListener('hashchange',pagina);pagina();
+for(const a of document.querySelectorAll('[data-convite]'))a.href=CONVITE;
+$('sala').innerHTML=VIDEOS.map(v=>`<div class="video"><a href="${v.yt}" target="_blank" rel="noopener" aria-label="Assistir: ${esc(v.titulo)}"><img src="${v.capa}" alt="" width="720" height="960"></a><h3>${esc(v.titulo)}</h3><p>${esc(v.texto)}</p><div class="links"><a href="${v.yt}" target="_blank" rel="noopener">${ic('YouTube')}YouTube</a><a href="${v.ig}" target="_blank" rel="noopener">${ic('Instagram')}Instagram</a></div></div>`).join('')
+ +`<div class="proximos"><h3>Próximos vídeos</h3><ul>${PROXIMOS.map(([i,n,t])=>`<li><img src="imagens/i_${i}.png" alt=""><div><b>${n}</b><span>${t}</span></div></li>`).join('')}</ul><div class="links"><a href="${YOUTUBE}" target="_blank" rel="noopener">${ic('YouTube')}Seguir no YouTube</a><a href="${INSTAGRAM}" target="_blank" rel="noopener">${ic('Instagram')}Seguir no Instagram</a></div></div>`;
+
+/* ---------- CALCULADORA DA PENEIRA ---------- */
+// raridade: [nome, chance de subir 1, vira, chance de subir 2, vira]
+const PEN={promessa:['Promessa',.96,'Revelação',.04,'Craque'],revelacao:['Revelação',.79,'Craque',.01,'Ídolo'],craque:['Craque',.4,'Ídolo',.005,'Gênio'],idolo:['Ídolo',.2,'Gênio',.002,'Fenômeno'],genio:['Gênio',.15,'Fenômeno',.001,'Imperador'],fenomeno:['Fenômeno',.12,'Imperador',.0005,'Bruxo'],lenda:['Imperador',.1,'Bruxo',.0002,'Rei']};
+const pct=(n,c=2)=>(n*100).toLocaleString('pt-BR',{maximumFractionDigits:c})+'%';
+// metade da chance a cada 5 de OVR abaixo do melhor; de 99% para cima o jogo dá como certo
+function chances(o){const m=Math.max(...o),p=o.map(x=>2**((x-m)/5)),s=p.reduce((a,b)=>a+b),r=p.map(x=>x/s),c=r.findIndex(x=>x>=.99);return c<0?r:r.map((x,i)=>+(i===c))}
+$('rar').innerHTML=Object.entries(PEN).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');$('rar').value='genio';
+$('nove').innerHTML=Array.from({length:9},(_,i)=>`<label for="o${i}">Jogador ${i+1}<input id="o${i}" type="number" inputmode="numeric" min="1" max="250"><output id="s${i}" for="o${i}"></output></label>`).join('');
+const campos=Array.from({length:9},(_,i)=>$('o'+i));
+function calcular(){const o=campos.map(e=>{const n=Math.round(+e.value);return e.value.trim()&&n>0&&n<=250?n:null}),falta=o.filter(x=>x===null).length,v=PEN[$('rar').value];
+ const c=falta?null:chances(o),m=falta?-1:o.indexOf(Math.max(...o)),emp=falta?0:o.filter(x=>x===o[m]).length;
+ campos.forEach((e,i)=>{$('s'+i).textContent=c?pct(c[i]):'–';e.parentNode.classList.toggle('top',!!c&&o[i]===o[m])});
+ $('melhor').textContent=c?pct(c[m]):'–';$('barra').style.width=c?c[m]*100+'%':0;
+ $('dica').textContent=!c?`Falta${falta>1?'m':''} ${falta} jogador${falta>1?'es':''} para completar a peneira.`
+  :emp>1?`${emp} jogadores empatam com o maior OVR e dividem a chance. Troque ${emp>2?'os outros por mais fracos':'um deles por um mais fraco'} se quiser proteger um só.`
+  :c[m]>=.9?'Peneira segura: os outros são bem mais fracos que o seu melhor.'
+  :c[m]>=.6?`Dá para melhorar: o jogador de OVR ${o.filter((_,i)=>i!==m).sort((a,b)=>b-a)[0]} é quem mais tira chance. Troque por um mais fraco.`
+  :'Arriscado: há fortes demais no lote. O mais provável é perder jogador bom.';
+ const L=[[`Sobe para ${v[2]}`,v[1],'#5fcf80']];if(v[3])L.push([`Pula para ${v[4]}`,v[3],'#ffd58a']);if(v[1]+v[3]<.9999)L.push(['Continua na mesma raridade',1-v[1]-v[3],'#b9a5c9']);
+ if(c)L.push([`O seu melhor fica e evolui`,c[m]*(v[1]+v[3]),'#fff']);
+ $('res').innerHTML=L.map(([n,p,k])=>`<div><dt>${n}<b>${pct(p)}</b></dt><dd class="trilho"><i style="width:${p*100}%;background:${k}"></i></dd></div>`).join('')}
+const encher=s=>{const l=s.split(',');campos.forEach((e,i)=>e.value=l[i]||'');calcular()};
+$('exemplos').addEventListener('click',e=>{const b=e.target.closest('button');if(b)encher(b.dataset.v)});
+$('nove').addEventListener('input',calcular);$('rar').addEventListener('change',calcular);
+
+// foto com todos: 19 por fileira no computador e 9 no celular; a fileira incompleta fica atrás
+const estreito=matchMedia('(max-width:760px)');
+function reunir(){const n=estreito.matches?9:19,resto=ELENCO.length%n,f=resto?[ELENCO.slice(-resto)]:[];
+ for(let i=0;i<ELENCO.length-resto;i+=n)f.push(ELENCO.slice(i,i+n));
+ // as pontas repetem alguém cortado pela borda da tela, para a fileira não terminar antes dela
+ $('foto').innerHTML=f.map(l=>`<div${l.length<n?' class="atras"':''}>${(l.length<n?l:[l[n-1],...l,l[0]]).map(a=>`<img src="${foto(a)}" alt="" title="${esc(a.nome)}">`).join('')}</div>`).join('')}
+reunir();estreito.addEventListener('change',reunir);
+
+const LOTE=28;let pos='',tudo=false;const liso=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const ORDEM={ovr:(a,b)=>b.ovr-a.ovr,barato:(a,b)=>a.preco-b.preco,caro:(a,b)=>b.preco-a.preco};
+function mostrar(){const q=liso($('busca').value.trim()),l=ELENCO.filter(a=>(!pos||a.pos===pos)&&liso(a.nome).includes(q)).sort(ORDEM[$('ordem').value]);
+ $('vitrine').innerHTML=(tudo?l:l.slice(0,LOTE)).map(card).join('');$('vazio').hidden=l.length>0;
+ $('conta').textContent=l.length?`${l.length} jogador${l.length>1?'es':''}. Elenco e preços de ${ATUALIZADO}.`:'';
+ $('mais').hidden=tudo||l.length<=LOTE;$('mais').textContent=`Ver os ${l.length} jogadores`;
+ for(const b of $('filtros').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.p===pos)}
+$('filtros').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pos=b.dataset.p;tudo=false;mostrar()}});
+$('busca').addEventListener('input',mostrar);$('ordem').addEventListener('change',mostrar);
+$('mais').addEventListener('click',()=>{tudo=true;mostrar();$('vitrine').children[LOTE]?.focus({preventScroll:true})});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({pos,tudo,q:$('busca').value,ordem:$('ordem').value,rar:$('rar').value,o:campos.map(e=>e.value).join(',')}));
+const abrir=d=>{pos=d?.pos||'';tudo=!!d?.tudo;$('busca').value=d?.q||'';if(d?.ordem)$('ordem').value=d.ordem;if(PEN[d?.rar])$('rar').value=d.rar;mostrar();encher(d?.o??'107,72,70,68,66,65,64,62,61')};
+hot?.ready?hot.ready(abrir):abrir(hot?.data);
+
+$('canais').innerHTML=canais('Olá, Vasquinho Idle! Vi o elenco no site e quero conversar sobre uma transferência.','Transferência no Vasquinho Idle')+[['Instagram',INSTAGRAM],['YouTube',YOUTUBE]].map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener"><b>${ic(n)}${n}</b><span>@vasquinhoidle</span></a>`).join('');
+const janela=$('janela');
+document.addEventListener('click',e=>{const b=e.target.closest('main [data-id]'),a=b&&ELENCO.find(x=>x.id===b.dataset.id);if(!a)return;
+ $('fcard').innerHTML=card(a);$('fcard').firstChild.tabIndex=-1;$('quem').textContent=a.nome;
+ $('oque').textContent=`${POS[a.pos]}, ${a.idade} anos. Preço estimado: ${valor(a)} diamantes. O valor final é combinado com o clube.`;
+ $('msg').textContent=`Olá, Vasquinho Idle! Tenho interesse em ${a.nome} (${POS[a.pos]}, OVR ${a.ovr}). Podemos conversar?`;
+ $('copiar').textContent='Copiar mensagem';$('falar').innerHTML=canais($('msg').textContent,`Proposta por ${a.nome}`);janela.showModal();janela.scrollTop=0});
+$('fechar').addEventListener('click',()=>janela.close());
+janela.addEventListener('click',e=>{if(e.target===janela)janela.close()});
+$('copiar').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('copiar').textContent='Mensagem copiada'}catch{getSelection().selectAllChildren($('msg'));$('copiar').textContent='Selecionada: copie com Ctrl+C'}});
+
+/* ---------- CENA DA ABERTURA ---------- */
+const cv=$('ceu'),c=cv.getContext('2d'),TAU=Math.PI*2;
+const tela=(w,h)=>{const e=document.createElement('canvas');e.width=Math.max(1,Math.round(w));e.height=Math.max(1,Math.round(h));return e};
+
+// Nuvens: ruído que se repete na horizontal, para passar sem emenda
+function nuvens(seed,fx,fy,corte){
+ const W=768,H=320,P=new Float32Array(65536);let s=seed;
+ for(let i=0;i<65536;i++){s=(s*1664525+1013904223)>>>0;P[i]=s/4294967296}
+ const v=(x,y,p)=>{const xi=Math.floor(x),yi=Math.floor(y);let u=x-xi,w=y-yi;u=u*u*(3-2*u);w=w*w*(3-2*w);
+  const a=((xi%p)+p)%p,b=(a+1)%p,q=(yi&255)*256,r=((yi+1)&255)*256;
+  const t=P[q+a]+(P[q+b]-P[q+a])*u,z=P[r+a]+(P[r+b]-P[r+a])*u;return t+(z-t)*w};
+ const f=(x,y,o)=>{let n=0,a=.5,p=fx;for(let i=0;i<o;i++){n+=a*v(x*p,y*p*fy/fx+i*17,p);a*=.5;p*=2}return n/(1-a*2)};
+ const D=new Float32Array(W*H);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const X=x/W,Y=y/H,k=f(X,Y+5,3)-.5,m=f(X,Y+9,3)-.5;D[y*W+x]=f(X+k*.16,Y+m*.3,6)}
+ const e=tela(W,H),g=e.getContext('2d'),I=g.createImageData(W,H),d=I.data;
+ for(let y=0;y<H;y++){const borda=Math.min(1,Math.sin(Math.PI*(y+.5)/H)*1.7);
+  for(let x=0;x<W;x++){const i=y*W+x,n=D[i];let a=Math.max(0,Math.min(1,(n-corte)/.26));a=a*a*(3-2*a)*borda;
+   const baixo=D[Math.min(H-1,y+9)*W+x],l=Math.max(0,Math.min(1,.5+(n-baixo)*5)),j=i*4; // luz do poente vem de baixo
+   d[j]=172+l*83;d[j+1]=122+l*82;d[j+2]=150+l*42;d[j+3]=a*255}}
+ g.putImageData(I,0,0);return e}
+const N1=nuvens(7,4,3,.47),N2=nuvens(91,6,5,.49);
+// textura, topo, altura e largura (fração da tela), velocidade em px/s, opacidade
+const CAMADAS=[[N2,.42,.42,1.1,7,.5],[N1,.16,.52,1.5,14,.55],[N2,-.1,.5,1.9,25,.42]];
+
+// Bandeiras
+function cruz(g,x,y,r,cor){g.save();g.translate(x,y);g.scale(r/22,r/22);g.fillStyle=cor;g.fill(new Path2D($('cruz').getAttribute('d')));g.restore()}
+function pano(fn){const e=tela(360,240);fn(e.getContext('2d'));return e}
+const BR=pano(g=>{g.fillStyle='#0b9444';g.fillRect(0,0,360,240);g.fillStyle='#ffd91f';g.beginPath();g.moveTo(30,120);g.lineTo(180,20);g.lineTo(330,120);g.lineTo(180,220);g.fill();
+ g.save();g.beginPath();g.arc(180,120,61,0,TAU);g.fillStyle='#1b3a8c';g.fill();g.clip();g.strokeStyle='#fff';g.lineWidth=12;g.beginPath();g.arc(150,250,136,-2.2,-.5);g.stroke();g.fillStyle='#fff';
+ for(const [x,y] of [[140,140],[160,156],[182,146],[204,160],[172,170],[214,140],[190,88],[150,118]]){g.beginPath();g.arc(x,y,3.2,0,TAU);g.fill()}g.restore()});
+const PT=pano(g=>{g.fillStyle='#d3202c';g.fillRect(0,0,360,240);g.fillStyle='#0d6b3a';g.fillRect(0,0,144,240);g.strokeStyle='#ffd91f';g.lineWidth=9;g.beginPath();g.arc(144,120,54,0,TAU);g.moveTo(90,120);g.lineTo(198,120);g.ellipse(144,120,24,54,.5,0,TAU);g.stroke();
+ g.fillStyle='#fff';g.beginPath();g.moveTo(112,82);g.lineTo(176,82);g.lineTo(176,128);g.quadraticCurveTo(174,156,144,162);g.quadraticCurveTo(114,156,112,128);g.fill();g.strokeStyle='#d3202c';g.lineWidth=11;g.stroke();
+ g.fillStyle='#1b3a8c';for(const [x,y] of [[144,100],[144,120],[144,140],[128,120],[160,120]])g.fillRect(x-5,y-6,10,12)});
+const VI=pano(g=>{g.fillStyle='#17131a';g.fillRect(0,0,360,240);g.fillStyle='#fff';g.beginPath();g.moveTo(0,0);g.lineTo(76,0);g.lineTo(360,190);g.lineTo(360,240);g.lineTo(284,240);g.lineTo(0,50);g.fill();cruz(g,180,120,43,'#d8352a')});
+
+let L,A,R=1,u,predio,mastros;
+// Estádio: desenhado uma vez, com leve desfoque; unidade u, base em y=0, para cima é negativo
+function estadio(){
+ const h=330*u,e=tela(L,h+40*R),g=e.getContext('2d');g.filter=`blur(${Math.max(1,1.5*u)}px)`;
+ const t=tela(e.width,e.height),q=t.getContext('2d');q.translate(L/2,t.height);q.scale(u,u);
+ const lado=L/2/u+60,B=(x,y,w,a,cor)=>{q.fillStyle=cor;q.fillRect(x,y-a,w,a)};
+ const gr=(y1,y2,...k)=>{const z=q.createLinearGradient(0,y1,0,y2);k.forEach((v,i)=>z.addColorStop(i/(k.length-1),v));return z};
+ const parede=gr(-300,0,'#8a5a48','#6d4438','#8a5638'),sombra='#3d2430',luz='#c98a68',vidro=gr(-150,0,'#ffcf73','#ffe9a8','#ffb850');
+ const arco=(x,y,w,a,cor)=>{q.fillStyle=cor;q.beginPath();q.moveTo(x-w/2,y);q.lineTo(x-w/2,y-a+w/2);q.arc(x,y-a+w/2,w/2,Math.PI,0);q.lineTo(x+w/2,y);q.fill()};
+ const janela=(x,y,w,a)=>{arco(x,y+3,w+10,a+9,luz);arco(x,y,w,a,vidro);q.fillStyle='#6b3f2c';q.fillRect(x-1,y-a,2,a);q.fillRect(x-w/2,y-a*.55,w,2)};
+ const urna=(x,y,k=1)=>{B(x-5*k,y,10*k,7*k,sombra);q.fillStyle='#6a4238';q.beginPath();q.ellipse(x,y-14*k,6*k,9*k,0,0,TAU);q.fill();q.beginPath();q.moveTo(x-2.5*k,y-20*k);q.lineTo(x,y-36*k);q.lineTo(x+2.5*k,y-20*k);q.fill()};
+ // alas
+ B(-lado,0,lado*2,122,parede);B(-lado,-122,lado*2,8,luz);B(-lado,-130,lado*2,14,'#7a4e40');B(-lado,-112,lado*2,10,sombra+'88');B(-lado,-58,lado*2,5,luz);B(-lado,-50,lado*2,8,sombra+'66');
+ for(let x=130;x<lado;x+=42)for(const s of [-1,1]){janela(s*x,-66,17,36);janela(s*x,0,20,42);B(s*(x+21)-4,0,8,122,'#94644f');B(s*(x+21)+(2),0,3,122,sombra+'99')}
+ for(let x=151;x<lado;x+=84)for(const s of [-1,1])urna(s*x,-144);
+ // corpos laterais com frontão curvo
+ for(const s of [-1,1])for(let X=205;X<lado+80;X+=420){const x=s*X;B(x-42,0,84,150,parede);B(x+34,0,8,150,sombra+'88');B(x-47,-150,94,8,luz);
+  q.fillStyle='#80523f';q.beginPath();q.moveTo(x-42,-158);q.quadraticCurveTo(x-30,-162,x-26,-176);q.quadraticCurveTo(x,-200,x+26,-176);q.quadraticCurveTo(x+30,-162,x+42,-158);q.fill();
+  q.strokeStyle=luz;q.lineWidth=4;q.stroke();janela(x,-70,30,58);arco(x,0,36,50,vidro);q.fillStyle='#ffe2a0';q.beginPath();q.arc(x,-172,7,0,TAU);q.fill();urna(x-40,-158,.9);urna(x+40,-158,.9)}
+ // torre central
+ B(-104,0,208,178,parede);B(86,0,18,178,sombra+'88');B(-110,-178,220,9,luz);
+ B(-68,-187,136,48,'#7d503f');B(54,-187,14,48,sombra+'88');B(-74,-235,148,8,luz);
+ q.fillStyle='#80523f';q.beginPath();q.moveTo(-68,-243);q.bezierCurveTo(-50,-246,-48,-262,-40,-270);q.bezierCurveTo(-22,-274,-18,-296,0,-298);q.bezierCurveTo(18,-296,22,-274,40,-270);q.bezierCurveTo(48,-262,50,-246,68,-243);q.fill();q.strokeStyle=luz;q.lineWidth=5;q.stroke();
+ for(const x of [-94,94])urna(x,-187,1.25);for(const x of [-64,64])urna(x,-243,.9);
+ for(const x of [-74,74]){janela(x,-86,22,54);janela(x,0,26,54)}
+ for(const x of [-38,0,38]){arco(x,-84,28,62,luz);arco(x,-86,20,56,vidro);arco(x,0,32,66,luz);arco(x,0,25,60,vidro)}
+ B(-104,-72,208,6,luz);B(-104,-64,208,9,sombra+'66');for(const x of [-19,19,-55,55])B(x-4,0,8,178,'#a06f57');
+ // janela redonda no alto da torre
+ q.fillStyle=luz;q.beginPath();q.arc(0,-250,15,0,TAU);q.fill();q.fillStyle="#ffe2a0";q.beginPath();q.arc(0,-250,11,0,TAU);q.fill();q.fillStyle="#6b3f2c";q.fillRect(-1,-261,2,22);q.fillRect(-11,-251,22,2);for(const x of [-38,0,38])janela(x,-192,17,32);
+ g.drawImage(t,0,0);g.filter='none';
+ // clarão das luzes na base
+ const z=g.createLinearGradient(0,e.height,0,e.height-120*u);z.addColorStop(0,'#ffb45c55');z.addColorStop(1,'#ffb45c00');g.globalCompositeOperation='source-atop';g.fillStyle=z;g.fillRect(0,0,e.width,e.height);
+ return e}
+
+function medir(){
+ R=Math.min(devicePixelRatio||1,1.75);const w=cv.clientWidth,h=cv.clientHeight;
+ L=cv.width=Math.round(w*R);A=cv.height=Math.round(h*R);
+ u=Math.max(.58,Math.min(h*.3/300,w/660))*R;
+ predio=estadio();
+ mastros=[[PT,L/2-205*u,A-186*u,.92,1.3],[BR,L/2,A-292*u,1.12,0],[VI,L/2+205*u,A-186*u,.92,2.7]];
+}
+
+function bandeira(c,[pn,x,y,k,f],t){
+ const alt=74*u*k,w=Math.round(88*u*k),h=58*u*k,topo=y-alt;
+ // mastro
+ c.fillStyle='#3a2430';c.fillRect(x-1.6*u,topo-4*u,3.2*u,alt+10*u);c.fillStyle='#ffd58a';c.beginPath();c.arc(x,topo-6*u,3.2*u,0,TAU);c.fill();
+ const rajada=1+.28*Math.sin(t*.55+f)+.14*Math.sin(t*1.3+f*2),x0=Math.round(x+1.6*u);
+ for(let i=0;i<w;i++){const s=i/w,am=h*.13*rajada*Math.pow(s,.75);
+  const a=s*8.2-t*5.4+f,b=s*14-t*8.1+f*1.7;
+  const dy=am*Math.sin(a)+am*.32*Math.sin(b)+h*.1*s*s-h*.1*s,hh=h*(1-.05*s+.03*s*Math.sin(a+1));
+  c.drawImage(pn,s*359,0,1,240,x0+i,topo+dy,1,hh);
+  const l=(Math.cos(a)+.35*Math.cos(b))*Math.min(1,s*3+.15);
+  c.fillStyle=l>0?`rgba(38,14,40,${l*.36})`:`rgba(255,214,180,${-l*.26})`;c.fillRect(x0+i,topo+dy,1,hh)}
+}
+
+// As três bandeiras vão para uma tela à parte e entram na cena desfocadas (DESFOQUE maior = mais desfocadas)
+const DESFOQUE=1.5,faixa=tela(1,1),fx=faixa.getContext('2d');
+function bandeiras(t){
+ const x=Math.floor(mastros[0][1]-20*u),y=Math.floor(mastros[1][2]-125*u),w=Math.ceil(mastros[2][1]+110*u)-x,h=Math.ceil(mastros[0][2]+20*u)-y;
+ if(faixa.width!==w||faixa.height!==h){faixa.width=w;faixa.height=h}
+ fx.setTransform(1,0,0,1,0,0);fx.clearRect(0,0,w,h);fx.translate(-x,-y);
+ for(const m of mastros)bandeira(fx,m,t);
+ c.filter=`blur(${Math.max(1,DESFOQUE*u)}px)`;c.drawImage(faixa,x,y);c.filter='none';
+}
+
+function cena(t){
+ const g=c.createLinearGradient(0,0,0,A);[[0,'#302e66'],[.2,'#4b3873'],[.42,'#94537c'],[.62,'#d5746e'],[.82,'#f3966a'],[1,'#ffb877']].forEach(p=>g.addColorStop(...p));
+ c.fillStyle=g;c.fillRect(0,0,L,A);
+ for(const [n,y,h,w,v,o] of CAMADAS){const lw=Math.max(L*w,A*w),d=(t*v*R+lw*.3)%lw,p=c.createPattern(n,'repeat');p.setTransform(new DOMMatrix([lw/n.width,0,0,h*A/n.height,d,y*A]));c.globalAlpha=o;c.fillStyle=p;c.fillRect(0,y*A,L,h*A)}
+ c.globalAlpha=1;
+ bandeiras(t);
+ c.drawImage(predio,0,A-predio.height);
+}
+
+const calmo=matchMedia('(prefers-reduced-motion:reduce)');let visivel=true,quadro=0,t0=0,tempo=40;
+function passo(a){quadro=0;const d=Math.min(.05,(a-t0)/1000||0);t0=a;tempo+=calmo.matches?d*.45:d;ligar();cena(tempo)}
+function ligar(){if(visivel&&cv.clientWidth&&!quadro)quadro=requestAnimationFrame(passo)}
+// Confere a cada segundo se a abertura está na tela e religa a animação se ela tiver parado
+setInterval(()=>{const b=cv.getBoundingClientRect();visivel=b.bottom>0&&b.top<innerHeight;if(!document.hidden&&visivel&&performance.now()-t0>1500){cancelAnimationFrame(quadro);quadro=0;ligar()}},1000);
+if(cv.clientWidth){medir();cena(tempo);ligar()}
+const ro=new ResizeObserver(()=>{if(cv.clientWidth&&(cv.clientWidth!==Math.round(L/R)||cv.clientHeight!==Math.round(A/R))){medir();cena(tempo)}});ro.observe(cv);
+const io=new IntersectionObserver(e=>{visivel=e[e.length-1].isIntersecting;ligar()});io.observe(cv);
+calmo.addEventListener('change',ligar);
+}
+</script>
+</body>
+</html>
